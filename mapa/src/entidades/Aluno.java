@@ -5,14 +5,16 @@ public class Aluno {
     private String nome;
     private Long matricula;
     private Curso curso;
+    private Avaliacao avaliacao;
 
     public Aluno() {
     }
 
-    public Aluno(String nome, Long matricula, Curso curso) {
+    public Aluno(String nome, Long matricula, Curso curso, Avaliacao avaliacao) {
         this.nome = nome;
         this.matricula = matricula;
         this.curso = curso;
+        this.avaliacao = avaliacao;
     }
 
     public String getNome() {
@@ -39,12 +41,21 @@ public class Aluno {
         this.curso = curso;
     }
 
+    public Avaliacao getAvaliacao() {
+        return avaliacao;
+    }
+
+    public void setAvaliacao(Avaliacao avaliacao) {
+        this.avaliacao = avaliacao;
+    }
+
     @Override
     public String toString() {
         return "Aluno{" +
                 "nome='" + nome + '\'' +
                 ", matricula=" + matricula +
                 ", curso=" + curso +
+                ", avaliacao=" + avaliacao +
                 '}';
     }
 
