@@ -1,18 +1,20 @@
 package entidades;
 
-public class Aluno {
+public class Aluno extends Usuario implements Autenticacao {
 
     private String nome;
-    private Long matricula;
+    private Long registro;
+    private Long senha;
     private Curso curso;
     private Avaliacao avaliacao;
 
     public Aluno() {
     }
 
-    public Aluno(String nome, Long matricula, Curso curso, Avaliacao avaliacao) {
+    public Aluno(String nome, Long registro, Long senha, Curso curso, Avaliacao avaliacao) {
         this.nome = nome;
-        this.matricula = matricula;
+        this.registro = registro;
+        this.senha = senha;
         this.curso = curso;
         this.avaliacao = avaliacao;
     }
@@ -25,12 +27,20 @@ public class Aluno {
         this.nome = nome;
     }
 
-    public Long getMatricula() {
-        return matricula;
+    public Long getRegistro() {
+        return registro;
     }
 
-    public void setMatricula(Long matricula) {
-        this.matricula = matricula;
+    public void setRegistro(Long registro) {
+        this.registro = registro;
+    }
+
+    private Long getSenha() {
+        return senha;
+    }
+
+    public void setSenha(Long senha) {
+        this.senha = senha;
     }
 
     public Curso getCurso() {
@@ -53,10 +63,16 @@ public class Aluno {
     public String toString() {
         return "Aluno{" +
                 "nome='" + nome + '\'' +
-                ", matricula=" + matricula +
+                ", registro=" + registro +
                 ", curso=" + curso +
                 ", avaliacao=" + avaliacao +
                 '}';
+    }
+
+    @Override
+    public boolean autenticar(Long login, Long senha) {
+        if (login.equals(getRegistro()) && senha.equals(getSenha())) return true;
+        return false;
     }
 
 }
