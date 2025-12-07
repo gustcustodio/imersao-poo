@@ -22,8 +22,16 @@ public class EduConnect {
         turma.setProfessor(professor);
         turma.adicionarAluno(aluno1);
 
+        /*
         System.out.println(turma);
         System.out.println(aluno1);
+         */
+
+        CursoPresencial cursoPresencial = new CursoPresencial("Banco de dados", 2L, 15.0, 5);
+        CursoEAD cursoEAD = new CursoEAD("Algoritmos", 3L, 12.0, "studeo.unicesumar.edu.br/disciplina/algoritmos");
+
+        System.out.println(cursoPresencial.detalharCurso());
+        System.out.println(cursoEAD.detalharCurso());
 
     }
 
