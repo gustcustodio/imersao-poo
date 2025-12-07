@@ -1,5 +1,7 @@
 package entidades;
 
+import repositorios.CursoRepositorio;
+
 public class Aluno extends Usuario implements Autenticacao {
 
     private String nome;
@@ -57,8 +59,12 @@ public class Aluno extends Usuario implements Autenticacao {
         return curso;
     }
 
-    public void setCurso(Curso curso) {
-        this.curso = curso;
+    public void setCurso(long codigoDoCurso) {
+        for (Curso curso : CursoRepositorio.cursos) {
+            if (curso.getCodigo().equals(codigoDoCurso)) {
+                this.curso = curso;
+            }
+        }
     }
 
     public Avaliacao getAvaliacao() {
@@ -73,6 +79,16 @@ public class Aluno extends Usuario implements Autenticacao {
     public boolean autenticar(Long login, Long senha) {
         if (login.equals(getRegistro()) && senha.equals(getSenha())) return true;
         return false;
+    }
+
+    @Override
+    public String toString() {
+        return "Aluno{" +
+                "nome='" + nome + '\'' +
+                ", registro=" + registro +
+                ", curso=" + curso +
+                ", avaliacao=" + avaliacao +
+                '}';
     }
 
 }

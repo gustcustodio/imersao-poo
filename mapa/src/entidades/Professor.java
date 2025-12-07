@@ -64,4 +64,13 @@ public class Professor extends Usuario implements Autenticacao {
         return false;
     }
 
+    @Override
+    public String toString() {
+        return "Professor{" +
+                "nome='" + nome + '\'' +
+                ", especialidade='" + especialidade + '\'' +
+                ", registro=" + registro +
+                '}';
+    }
+
 }
