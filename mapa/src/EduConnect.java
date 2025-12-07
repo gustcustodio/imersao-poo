@@ -23,6 +23,9 @@ public class EduConnect {
         Usuario professorClasseAbstrata = new Professor();
         Usuario administradorClasseAbstrata = new Administrador();
 
+        System.out.println(aluno1.gerarRelatorio());
+        System.out.println(professor.gerarRelatorio());
+
     }
 
 }

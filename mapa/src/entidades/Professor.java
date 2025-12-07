@@ -50,7 +50,7 @@ public class Professor extends Usuario implements Autenticacao {
     }
 
     @Override
-    public String toString() {
+    public String gerarRelatorio() {
         return "Professor{" +
                 "nome='" + nome + '\'' +
                 ", especialidade='" + especialidade + '\'' +

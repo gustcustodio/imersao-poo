@@ -40,7 +40,7 @@ public class Administrador extends Usuario implements Autenticacao {
     }
 
     @Override
-    public String toString() {
+    public String gerarRelatorio() {
         return "Administrador{" +
                 "nome='" + nome + '\'' +
                 ", registro=" + registro +

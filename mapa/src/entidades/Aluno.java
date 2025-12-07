@@ -43,6 +43,16 @@ public class Aluno extends Usuario implements Autenticacao {
         this.senha = senha;
     }
 
+    @Override
+    public String gerarRelatorio() {
+        return "Aluno{" +
+                "nome='" + nome + '\'' +
+                ", registro=" + registro +
+                ", curso=" + curso +
+                ", avaliacao=" + avaliacao +
+                '}';
+    }
+
     public Curso getCurso() {
         return curso;
     }
@@ -57,16 +67,6 @@ public class Aluno extends Usuario implements Autenticacao {
 
     public void setAvaliacao(Avaliacao avaliacao) {
         this.avaliacao = avaliacao;
-    }
-
-    @Override
-    public String toString() {
-        return "Aluno{" +
-                "nome='" + nome + '\'' +
-                ", registro=" + registro +
-                ", curso=" + curso +
-                ", avaliacao=" + avaliacao +
-                '}';
     }
 
     @Override
